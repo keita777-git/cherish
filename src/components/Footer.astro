@@ -1,0 +1,68 @@
+---
+import { SHOP } from '../data/shop.mjs';
+import { withBase } from '../utils/url.mjs';
+
+const sitemapLeft = [
+  { label: 'HOME', href: '/' },
+  { label: 'CAST', href: '/cast/' },
+  { label: 'SYSTEM', href: '/system/' },
+  { label: 'MENU', href: '/menu/' },
+  { label: 'MOOD', href: '/mood/' },
+];
+
+const sitemapRight = [
+  { label: 'SHOP', href: '/shop/' },
+  { label: 'RECRUIT', href: '/recruit/' },
+  { label: 'NEWS', href: '/#news' },
+  { label: 'ACCESS', href: '/#access' },
+  { label: 'FAQ', href: '/system/#faq' },
+];
+---
+
+<button type="button" id="page-top-btn" class="page-top-bar">
+  ^ page top
+</button>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand-box">
+      <img
+        src={withBase('/images/interior-darts.jpg')}
+        alt="girls bar cherish 店舗イメージ"
+        class="footer-brand-box__photo"
+        loading="lazy"
+        decoding="async"
+      />
+      <div>
+        <div class="footer-brand-box__logo">{SHOP.brand}</div>
+        <div class="footer-brand-box__meta">
+          <span>{SHOP.zip}</span>
+          <span>{SHOP.address}</span>
+          <span>TEL: {SHOP.tel}</span>
+          <span>OPEN: {SHOP.hours}（{SHOP.closed}）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-sitemap" aria-label="フッターナビゲーション">
+      <div>
+        {sitemapLeft.map((item) => (
+          <a href={withBase(item.href)} class="footer-sitemap__link">
+            {item.label} <span>&rsaquo;</span>
+          </a>
+        ))}
+      </div>
+      <div>
+        {sitemapRight.map((item) => (
+          <a href={withBase(item.href)} class="footer-sitemap__link">
+            {item.label} <span>&rsaquo;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-copy">
+    Copyright &copy; 2026 {SHOP.name} All rights reserved. (Demo Test Site)
+  </div>
+</footer>

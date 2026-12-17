@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import WatermarkHeading from '../components/WatermarkHeading.astro';
+import BottomPageLinks from '../components/BottomPageLinks.astro';
+import { RECRUIT_DATA, SHOP } from '../data/shop.mjs';
+---
+
+<BaseLayout
+  title={`キャスト求人情報｜${SHOP.name}`}
+  description="girls bar cherish のキャスト募集要項です。未経験歓迎・全額日払い・自由シフト制。"
+  currentPath="/recruit/"
+>
+  <SubpageHero title="求人情報" enTitle="recruit" breadcrumb="求人情報" />
+
+  <section class="section">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Recruit"
+        title="未経験でも安心の3ポイント"
+        subtitle="Why work at Cherish?"
+      />
+      <div class="steps-3col">
+        {RECRUIT_DATA.merits.map((merit, idx) => (
+          <div class="feature-card">
+            <div class="feature-card__body">
+              <span class="feature-card__num">0{idx + 1}</span>
+              <h3 class="feature-card__title">{merit.title}</h3>
+              <p class="feature-card__text">{merit.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <WatermarkHeading
+        watermark="Details"
+        title="募集要項"
+        subtitle="Requirements"
+      />
+      <table class="shop-table" style="max-width: 860px; margin-inline: auto;">
+        <tbody>
+          {RECRUIT_DATA.requirements.map((row) => (
+            <tr>
+              <th>{row.label}</th>
+              <td>{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Entry"
+        title="応募・店内見学フォーム"
+        subtitle="Application demo form"
+      />
+
+      <div class="recruit-form-card">
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">
+          ※こちらはテストサイト用のデモフォームです。実際の送信処理は行われず、画面上で確認メッセージが表示されます。
+        </p>
+
+        <form id="recruit-demo-form" class="form-grid">
+          <div class="form-field">
+            <label for="entry-name">お名前（ニックネーム可）<span class="form-required">必須</span></label>
+            <input id="entry-name" name="name" type="text" required placeholder="例：さくら" />
+          </div>
+
+          <div class="form-field">
+            <label for="entry-age">ご年齢<span class="form-required">必須</span></label>
+            <input id="entry-age" name="age" type="number" min="18" max="50" required placeholder="例：22" />
+          </div>
+
+          <div class="form-field">
+            <label for="entry-contact">ご連絡先（お電話番号またはLINE ID）<span class="form-required">必須</span></label>
+            <input id="entry-contact" name="contact" type="text" required placeholder="例：090-0000-0000" />
+          </div>
+
+          <div class="form-field">
+            <label for="entry-type">ご希望内容</label>
+            <select id="entry-type" name="type">
+              <option value="まずは店内見学・お話を聞いてみたい">まずは店内見学・お話を聞いてみたい</option>
+              <option value="体験入店を希望する">体験入店を希望する</option>
+              <option value="面接を希望する">面接を希望する</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="entry-note">ご質問・ご希望曜日など</label>
+            <textarea id="entry-note" name="note" rows="4" placeholder="週2日希望、終電上がり希望などお気軽にご記入ください。"></textarea>
+          </div>
+
+          <div style="text-align: center; margin-top: 6px;">
+            <button type="submit" class="btn btn--primary">応募内容を確認・送信する（デモ）</button>
+          </div>
+        </form>
+
+        <div id="recruit-form-status" class="form-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <BottomPageLinks currentPath="/recruit/" />
+
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('recruit-demo-form');
+      const status = document.getElementById('recruit-form-status');
+      if (!form || !status) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get('name') || '').trim();
+        const type = String(data.get('type') || '');
+        status.textContent = `${name} 様（${type}）のデモ送信を受け付けました。テストサイトのため実際のメール送信は行われていません。`;
+        status.classList.add('is-visible');
+        form.reset();
+      });
+    })();
+  </script>
+</BaseLayout>

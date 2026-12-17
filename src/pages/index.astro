@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WatermarkHeading from '../components/WatermarkHeading.astro';
+import CastCard from '../components/CastCard.astro';
+import { SHOP, CAST_LIST, INSTAGRAM_POSTS, NEWS_LIST } from '../data/shop.mjs';
+import { withBase } from '../utils/url.mjs';
+
+const todaysCast = CAST_LIST.filter((c) => c.today);
+---
+
+<BaseLayout
+  title={`${SHOP.name}｜居心地の良いアットホームなガールズバー（テストサイト）`}
+  description="居心地の良いアットホームなガールズバー「girls bar cherish」（神奈川県横浜市中区長者町・AKビル2F）のテストサイトです。"
+  currentPath="/"
+>
+  <section class="home-hero">
+    <img
+      src={withBase('/images/interior-counter.jpg')}
+      alt="西海岸風の明るいカウンターとダーツのある girls bar cherish 店内"
+      class="home-hero__bg"
+    />
+    <div class="home-hero__scrim"></div>
+    <div class="container home-hero__content">
+      <span class="home-hero__pill">伊勢佐木長者町・日ノ出町 徒歩5分 ・ オールタイム60分 ¥3,000（初回 ¥2,000）</span>
+      <h1 class="home-hero__title">
+        居心地の良い<br />
+        アットホームなガールズバーです
+      </h1>
+      <p class="home-hero__lead">
+        ブルー＆ピンクの壁とヘリンボーン木目が心地よい西海岸風の店内で、肩ひじ張らずに楽しめるひとときを。
+        ダーツやお酒とともに、初めての方やお一人様も気軽にお越しください。
+      </p>
+      <div class="home-hero__actions">
+        <a href={withBase('/system/')} class="btn btn--primary">料金システムを見る &rsaquo;</a>
+        <a href={withBase('/cast/')} class="btn btn--outline">本日の出勤キャスト</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="simple-section-head">
+        <h2 class="simple-section-head__title">本日の出勤キャスト</h2>
+        <p class="simple-section-head__sub">TODAY'S CAST（{todaysCast.length}名出勤予定）</p>
+      </div>
+
+      <div class="cast-grid">
+        {CAST_LIST.map((cast) => (
+          <CastCard cast={cast} />
+        ))}
+      </div>
+
+      <div class="info-callout-box">
+        <h3 class="info-callout-box__title">初めてのご来店も安心のシンプル会計</h3>
+        <p class="info-callout-box__text">
+          「ホームページ見てきた！」とお伝えいただいたご新規様は、初回料金 60分 ¥2,000 ＋ テキーラサービスにてご案内いたします。
+        </p>
+        <a href={withBase('/system/')} class="btn btn--outline">料金・システムの詳細へ &rsaquo;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <WatermarkHeading
+        watermark="About us"
+        title={`${SHOP.name} について`}
+        subtitle="About our warm space"
+      />
+      <div class="split-feature">
+        <div class="split-feature__text">
+          <p class="split-feature__lead">
+            「ちょっと一杯、明るく楽しい話がしたい」<br />
+            そんな夜にぴったりの居場所。
+          </p>
+          <p>
+            {SHOP.name} は、従来の暗いバーのイメージとはひと味違う、明るくて開放的なアットホーム空間です。
+            お仕事帰りにほっと一息つきたいお一人様から、ご友人同士での気軽な乾杯まで、笑顔の素敵なキャストが心地よくお迎えします。
+          </p>
+          <a href={withBase('/mood/')} class="btn btn--dark">お店の雰囲気を見る &rsaquo;</a>
+        </div>
+        <div class="split-feature__media split-feature__media--clip-left">
+          <img
+            src={withBase('/images/interior-darts.jpg')}
+            alt="ブルーとピンクの壁・サーフアート・ダーツマシンがある店内"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="simple-section-head">
+        <h2 class="simple-section-head__title">在籍キャスト紹介</h2>
+        <p class="simple-section-head__sub">CAST LINEUP</p>
+      </div>
+      <div class="cast-grid">
+        {CAST_LIST.map((cast) => (
+          <CastCard cast={cast} />
+        ))}
+      </div>
+      <div class="center-cta">
+        <a href={withBase('/cast/')} class="btn btn--primary">キャスト一覧・プロフィールへ &rsaquo;</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="visual-band">
+    <img src={withBase('/images/menu-drinks.jpg')} alt="彩り豊かなカクテルイメージ" loading="lazy" decoding="async" />
+  </div>
+
+  <section class="section section--soft">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Menu"
+        title="ドリンク・フードメニュー"
+        subtitle="Drink, Bottle & Food"
+      />
+      <div class="split-feature split-feature--reverse">
+        <div class="split-feature__text">
+          <p class="split-feature__lead">
+            飲み放題から映えるフルーツカクテル、<br />
+            お食事まで充実のラインナップ。
+          </p>
+          <p>
+            セット料金に含まれるウイスキー・焼酎・カクテル・ソフトドリンク飲み放題（カラオケ歌い放題付き）に加えて、各種ボトルやシャンパン、おつまみ・軽食まで幅広くご用意しています。
+          </p>
+          <a href={withBase('/menu/')} class="btn btn--dark">メニュー一覧を見る &rsaquo;</a>
+        </div>
+        <div class="split-feature__media split-feature__media--clip-right">
+          <img
+            src={withBase('/images/menu-drinks.jpg')}
+            alt="明るいテーブルに並ぶフルーツカクテルとグラス"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="visual-band">
+    <img src={withBase('/images/mood-bottles.jpg')} alt="明るく並ぶボトル棚イメージ" loading="lazy" decoding="async" />
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Mood"
+        title="お店のこだわり・空間"
+        subtitle="Atmosphere & Direction"
+      />
+      <div class="split-feature">
+        <div class="split-feature__text">
+          <p class="split-feature__lead">
+            明るく清潔感あふれるインテリアと、<br />
+            心地よい会話が生まれるカウンター。
+          </p>
+          <p>
+            初めてのお店は少し緊張するもの。Cherish では柔らかい照明と温かみのあるナチュラルデザインを大切にし、誰と来ても自然に笑顔になれる空間づくりを心がけています。
+          </p>
+          <a href={withBase('/mood/')} class="btn btn--outline">店内の写真をもっと見る &rsaquo;</a>
+        </div>
+        <div class="split-feature__media split-feature__media--clip-left">
+          <img
+            src={withBase('/images/interior-counter.jpg')}
+            alt="マーブルカウンターとモザイクペンダントライトの店内"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Instagram"
+        title="公式インスタグラム"
+        subtitle={SHOP.sns[0].handle}
+      />
+      <div class="ig-grid">
+        {INSTAGRAM_POSTS.map((post) => (
+          <a href={SHOP.sns[0].href} target="_blank" rel="noopener noreferrer" class="ig-card">
+            <img src={withBase(post.image)} alt={post.caption} class="ig-card__img" loading="lazy" decoding="async" />
+            <div class="ig-card__body">
+              <span class="ig-card__date">{post.date}</span>
+              <p>{post.caption}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="center-cta">
+        <a href={SHOP.sns[0].href} target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+          Instagram をフォローする &rsaquo;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="news-backdrop">
+    <img src={withBase('/images/footer-accent.jpg')} alt="" class="news-backdrop__bg" aria-hidden="true" loading="lazy" />
+    <div class="news-backdrop__scrim"></div>
+    <div class="container">
+      <WatermarkHeading
+        watermark="News"
+        title="お知らせ・コラム"
+        subtitle="News & Column"
+      />
+      <div class="news-list">
+        {NEWS_LIST.map((item) => (
+          <a href={withBase(item.href)} class="news-card">
+            <img src={withBase(item.image)} alt={item.title} class="news-card__img" loading="lazy" decoding="async" />
+            <div>
+              <div class="news-card__meta">
+                <span class="news-card__date">{item.date}</span>
+                <span class="news-card__cat">{item.category}</span>
+              </div>
+              <h3 class="news-card__title">{item.title}</h3>
+              <p class="news-card__excerpt">{item.excerpt}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="section">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Access"
+        title="アクセス"
+        subtitle="Shop access"
+      />
+      <div class="simple-section-head" style="margin-bottom: 24px;">
+        <p>{SHOP.zip} {SHOP.address}</p>
+        <p class="simple-section-head__sub">{SHOP.stations.join(' / ')}</p>
+      </div>
+      <div class="access-grid">
+        <div class="access-photo-card">
+          <img src={withBase('/images/shop-exterior.jpg')} alt={`${SHOP.name} 店舗エントランス外観`} loading="lazy" decoding="async" />
+          <div class="access-photo-card__caption">
+            <strong>目印のご案内：</strong>{SHOP.accessGuide}
+          </div>
+        </div>
+        <div class="map-card">
+          <div class="map-illustration">
+            <iframe
+              src={SHOP.mapEmbedUrl}
+              title={`${SHOP.name} アクセスマップ`}
+              class="map-embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <span style="font-size: 13px; color: var(--text-muted);">OPEN {SHOP.hours} / TEL {SHOP.tel}</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a href={SHOP.mapOpenUrl} target="_blank" rel="noopener noreferrer" class="btn btn--outline">Googleマップで開く</a>
+              <a href={withBase('/shop/')} class="btn btn--primary">店舗情報・詳細アクセスへ &rsaquo;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

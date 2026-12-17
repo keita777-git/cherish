@@ -1,0 +1,34 @@
+---
+import { BOTTOM_LINKS } from '../data/shop.mjs';
+import { withBase } from '../utils/url.mjs';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '' } = Astro.props;
+const normalize = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const activePath = currentPath ? normalize(currentPath) : '';
+---
+
+<section class="bottom-links-section" aria-label="関連ページ">
+  <div class="container bottom-links-list">
+    {BOTTOM_LINKS.map((item) => {
+      const isCurrent = activePath && normalize(item.href) === activePath;
+      return (
+        <a href={withBase(item.href)} class:list={['bottom-link-row', { 'is-current': isCurrent }]}>
+          <img
+            src={withBase(item.image)}
+            alt={item.title}
+            class="bottom-link-row__img"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="bottom-link-row__title">{item.title}</span>
+          <span class="bottom-link-row__desc">{item.description}</span>
+          <span class="bottom-link-row__arrow" aria-hidden="true">&rsaquo;</span>
+        </a>
+      );
+    })}
+  </div>
+</section>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import WatermarkHeading from '../components/WatermarkHeading.astro';
+import CastCard from '../components/CastCard.astro';
+import BottomPageLinks from '../components/BottomPageLinks.astro';
+import { CAST_LIST, SHOP } from '../data/shop.mjs';
+import { withBase } from '../utils/url.mjs';
+---
+
+<BaseLayout
+  title={`キャスト一覧｜${SHOP.name}`}
+  description="girls bar cherish に在籍する明るいキャスト一覧と本日の出勤情報です。"
+  currentPath="/cast/"
+>
+  <SubpageHero title="キャスト一覧" enTitle="cast" breadcrumb="キャスト一覧" />
+
+  <section class="section">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Cast"
+        title="在籍キャスト"
+        subtitle="Cast members"
+      />
+
+      <div class="filter-tabs" role="tablist" aria-label="キャスト絞り込み">
+        <button type="button" class="filter-tab is-active" data-filter="all">すべて（{CAST_LIST.length}名）</button>
+        <button type="button" class="filter-tab" data-filter="today">本日出勤（{CAST_LIST.filter((c) => c.today).length}名）</button>
+        <button type="button" class="filter-tab" data-filter="new">NEW FACE（{CAST_LIST.filter((c) => c.isNew).length}名）</button>
+      </div>
+
+      <div id="cast-list-grid" class="cast-grid">
+        {CAST_LIST.map((cast) => (
+          <CastCard cast={cast} detailed={true} />
+        ))}
+      </div>
+
+      <div class="info-callout-box" style="margin-top: 40px;">
+        <h3 class="info-callout-box__title">キャスト写真について（テストサイト仕様）</h3>
+        <p class="info-callout-box__text">
+          現在はテスト用のシルエット表示になっています。データファイル（src/data/shop.mjs）に写真パスを設定すると実写真へ自動で切り替わります。
+        </p>
+        <a href={withBase('/recruit/')} class="btn btn--primary">キャスト求人情報を見る &rsaquo;</a>
+      </div>
+    </div>
+  </section>
+
+  <BottomPageLinks currentPath="/cast/" />
+
+  <script is:inline>
+    (() => {
+      const buttons = document.querySelectorAll('.filter-tab');
+      const cards = document.querySelectorAll('#cast-list-grid .cast-card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const mode = btn.getAttribute('data-filter');
+          cards.forEach((card) => {
+            const isToday = card.getAttribute('data-today') === 'true';
+            const isNew = card.getAttribute('data-new') === 'true';
+            const visible =
+              mode === 'all' ||
+              (mode === 'today' && isToday) ||
+              (mode === 'new' && isNew);
+            card.style.display = visible ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

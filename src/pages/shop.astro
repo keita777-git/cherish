@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import WatermarkHeading from '../components/WatermarkHeading.astro';
+import BottomPageLinks from '../components/BottomPageLinks.astro';
+import { SHOP } from '../data/shop.mjs';
+import { withBase } from '../utils/url.mjs';
+---
+
+<BaseLayout
+  title={`店舗情報｜${SHOP.name}`}
+  description="girls bar cherish の店舗情報、住所、営業時間、アクセス方法のご案内です。"
+  currentPath="/shop/"
+>
+  <SubpageHero title="店舗情報" enTitle="shop" breadcrumb="店舗情報" />
+
+  <section class="section">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Shop info"
+        title="お店情報"
+        subtitle="Shop information"
+      />
+
+      <div class="shop-info-grid">
+        <table class="shop-table">
+          <tbody>
+            <tr>
+              <th>店舗名</th>
+              <td>{SHOP.name}（{SHOP.jpName}）</td>
+            </tr>
+            <tr>
+              <th>住所</th>
+              <td>{SHOP.zip}<br />{SHOP.address}</td>
+            </tr>
+            <tr>
+              <th>電話番号</th>
+              <td><a href={`tel:${SHOP.tel}`} style="color: var(--accent); font-weight: 700;">TEL: {SHOP.tel}</a></td>
+            </tr>
+            <tr>
+              <th>営業時間</th>
+              <td>{SHOP.hours}</td>
+            </tr>
+            <tr>
+              <th>定休日</th>
+              <td>{SHOP.closed}</td>
+            </tr>
+            <tr>
+              <th>席数</th>
+              <td>{SHOP.seats}</td>
+            </tr>
+            <tr>
+              <th>最寄駅</th>
+              <td>
+                {SHOP.stations.map((st, idx) => (
+                  <>
+                    {idx > 0 && <br />}
+                    {st}
+                  </>
+                ))}
+              </td>
+            </tr>
+            <tr>
+              <th>アクセス</th>
+              <td>{SHOP.accessGuide}</td>
+            </tr>
+            <tr>
+              <th>お支払い</th>
+              <td>{SHOP.payment}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="shop-photo-frame">
+          <img src={withBase('/images/interior-counter.jpg')} alt="girls bar cherish 店内カウンター写真" />
+        </div>
+      </div>
+
+      <div class="steps-3col">
+        <div class="feature-card">
+          <div class="feature-card__body">
+            <span class="feature-card__num">STEP 01</span>
+            <h3 class="feature-card__title">3駅利用でアクセス良好</h3>
+            <p class="feature-card__text">ブルーライン伊勢佐木長者町駅・京急線日ノ出町駅から徒歩5分、JR関内駅から徒歩7分です。</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__body">
+            <span class="feature-card__num">STEP 02</span>
+            <h3 class="feature-card__title">ドン・キホーテ伊勢佐木店から右へ</h3>
+            <p class="feature-card__text">ドン・キホーテ伊勢佐木店を正面に右にまっすぐ。助六寿司を目印に階段2階（AKビル2F）です。</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__body">
+            <span class="feature-card__num">STEP 03</span>
+            <h3 class="feature-card__title">道に迷われたらお電話へ</h3>
+            <p class="feature-card__text">お電話（{SHOP.tel}）いただければスタッフが丁寧にご案内いたします。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <div class="map-illustration">
+          <iframe
+            src={SHOP.mapEmbedUrl}
+            title={`${SHOP.name} 詳細アクセスマップ`}
+            class="map-embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <span style="font-size: 13px; color: var(--text-muted);">{SHOP.zip} {SHOP.address}</span>
+          <a href={SHOP.mapOpenUrl} target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+            Googleマップでルートを開く &rsaquo;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BottomPageLinks currentPath="/shop/" />
+</BaseLayout>

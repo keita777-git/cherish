@@ -1,0 +1,18 @@
+---
+interface Props {
+  watermark: string;
+  title: string;
+  subtitle: string;
+}
+
+const { watermark, title, subtitle } = Astro.props;
+---
+
+<div class="watermark-heading">
+  <div class="watermark-heading__bg" aria-hidden="true">{watermark}</div>
+  <div class="watermark-heading__fg">
+    <h2 class="watermark-heading__title">{title}</h2>
+    <span class="watermark-heading__rule" aria-hidden="true"></span>
+    <p class="watermark-heading__sub">{subtitle}</p>
+  </div>
+</div>

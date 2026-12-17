@@ -1,0 +1,58 @@
+---
+import CastSilhouette from './CastSilhouette.astro';
+import { withBase } from '../utils/url.mjs';
+
+interface CastMember {
+  id: string;
+  name: string;
+  ruby: string;
+  today: boolean;
+  isNew: boolean;
+  shift: string;
+  height: string;
+  hobby: string;
+  favoriteDrink: string;
+  comment: string;
+  tint: string;
+  photo: string | null;
+}
+
+interface Props {
+  cast: CastMember;
+  detailed?: boolean;
+}
+
+const { cast, detailed = false } = Astro.props;
+---
+
+<article
+  class="cast-card"
+  data-today={String(cast.today)}
+  data-new={String(cast.isNew)}
+>
+  <div class="cast-card__media">
+    <div class="cast-card__badges">
+      {cast.today && <span class="cast-badge cast-badge--today">本日出勤</span>}
+      {cast.isNew && <span class="cast-badge cast-badge--new">NEW</span>}
+    </div>
+    {cast.photo ? (
+      <img src={withBase(cast.photo)} alt={cast.name} loading="lazy" decoding="async" />
+    ) : (
+      <CastSilhouette tint={cast.tint} />
+    )}
+  </div>
+  <div class="cast-card__body">
+    <h3 class="cast-card__name">{cast.name}</h3>
+    <span class="cast-card__ruby">{cast.ruby}</span>
+    <p class="cast-card__shift">
+      {cast.today ? `出勤 ${cast.shift}` : `次回 ${cast.shift}`}
+    </p>
+    {detailed && (
+      <div class="cast-card__details">
+        <span>身長: {cast.height} / 好き: {cast.favoriteDrink}</span>
+        <span>趣味: {cast.hobby}</span>
+        <p class="cast-card__comment">{cast.comment}</p>
+      </div>
+    )}
+  </div>
+</article>

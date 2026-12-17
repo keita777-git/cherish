@@ -1,0 +1,31 @@
+---
+import { withBase } from '../utils/url.mjs';
+
+interface Props {
+  title: string;
+  enTitle: string;
+  breadcrumb: string;
+}
+
+const { title, enTitle, breadcrumb } = Astro.props;
+---
+
+<section class="subpage-hero">
+  <img
+    src={withBase('/images/interior-counter.jpg')}
+    alt=""
+    class="subpage-hero__bg"
+    aria-hidden="true"
+  />
+  <div class="subpage-hero__scrim"></div>
+  <div class="subpage-hero__panel">
+    <h1 class="subpage-hero__title">{title}</h1>
+    <p class="subpage-hero__en">{enTitle}</p>
+  </div>
+</section>
+
+<div class="breadcrumb-bar">
+  <div class="container">
+    <a href={withBase('/')}>HOME</a> &gt; <span>{breadcrumb}</span>
+  </div>
+</div>

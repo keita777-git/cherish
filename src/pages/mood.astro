@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import WatermarkHeading from '../components/WatermarkHeading.astro';
+import BottomPageLinks from '../components/BottomPageLinks.astro';
+import { MOOD_FEATURES, SHOP } from '../data/shop.mjs';
+import { withBase } from '../utils/url.mjs';
+
+const galleryItems = [
+  { image: '/images/interior-counter.jpg', caption: 'ホワイトマーブルのカウンターとモザイクガラスのペンダントライト' },
+  { image: '/images/interior-darts.jpg', caption: 'ブルー＆サンセットピンクの壁とダーツコーナー' },
+  { image: '/images/menu-drinks.jpg', caption: '明るい色合いのフルーツカクテル＆ドリンク' },
+  { image: '/images/shop-exterior.jpg', caption: '助六寿司を目印に階段2階・AKビル2Fのエントランス' },
+];
+---
+
+<BaseLayout
+  title={`お店の雰囲気｜${SHOP.name}`}
+  description="girls bar cherish の明るく開放的な店内の雰囲気・こだわりをご紹介します。"
+  currentPath="/mood/"
+>
+  <SubpageHero title="お店の雰囲気" enTitle="mood" breadcrumb="お店の雰囲気" />
+
+  <section class="section">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Mood"
+        title="Cherish の3つの魅力"
+        subtitle="Bright & friendly atmosphere"
+      />
+      <div class="steps-3col">
+        {MOOD_FEATURES.map((feat) => (
+          <article class="feature-card">
+            <img src={withBase(feat.image)} alt={feat.title} class="feature-card__img" loading="lazy" decoding="async" />
+            <div class="feature-card__body">
+              <span class="feature-card__num">{feat.num}</span>
+              <h3 class="feature-card__title">{feat.title}</h3>
+              <p class="feature-card__text">{feat.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <WatermarkHeading
+        watermark="Gallery"
+        title="店内フォトギャラリー"
+        subtitle="Interior & details"
+      />
+      <div class="gallery-grid">
+        {galleryItems.map((item) => (
+          <figure class="gallery-item">
+            <img src={withBase(item.image)} alt={item.caption} loading="lazy" decoding="async" />
+            <figcaption class="gallery-item__caption">{item.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <BottomPageLinks currentPath="/mood/" />
+</BaseLayout>

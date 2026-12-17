@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import WatermarkHeading from '../components/WatermarkHeading.astro';
+import BottomPageLinks from '../components/BottomPageLinks.astro';
+import { MENU_DATA, SHOP } from '../data/shop.mjs';
+---
+
+<BaseLayout
+  title={`メニュー｜${SHOP.name}`}
+  description="girls bar cherish のドリンクメニュー、ボトルメニュー、フードメニューをご紹介します。"
+  currentPath="/menu/"
+>
+  <SubpageHero title="メニュー" enTitle="menu" breadcrumb="メニュー" />
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="jump-nav">
+        <a href="#nomihodai" class="btn btn--primary">飲み放題（A・B・C set）</a>
+        <a href="#drink" class="btn btn--outline">Drink menu</a>
+        <a href="#bottle" class="btn btn--outline">Bottle menu</a>
+        <a href="#food" class="btn btn--outline">Food menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="nomihodai" class="section" style="padding-top: 24px;">
+    <div class="container">
+      <WatermarkHeading watermark="All you can drink" title="飲み放題メニュー" subtitle="A set / B set / C set" />
+      <div class="nomihodai-grid">
+        {MENU_DATA.nomihodai.map((plan) => (
+          <article class={`nomihodai-card nomihodai-card--${plan.id}`}>
+            <div class="nomihodai-card__head">
+              <span class="nomihodai-card__name">{plan.name}</span>
+              <span class="nomihodai-card__price">{plan.price}</span>
+              <span class="nomihodai-card__sub">{plan.sub}</span>
+            </div>
+            <div class="nomihodai-card__body">
+              <p class="nomihodai-card__lead">{plan.lead}</p>
+              <ul class="nomihodai-card__list">
+                {plan.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="drink" class="section section--soft">
+    <div class="container">
+      <WatermarkHeading watermark="Drink menu" title="ドリンク" subtitle="Drink menu" />
+      <div class="menu-grid">
+        {MENU_DATA.drink.categories.map((cat) => (
+          <div class="menu-category">
+            <div class="menu-category__head">
+              <span class="menu-category__en">{cat.en}</span>
+              <h3 class="menu-category__title">{cat.title}</h3>
+            </div>
+            <ul class="menu-items">
+              {cat.items.map((item) => (
+                <li class="menu-row">
+                  <span>{item.name}</span>
+                  <span class="menu-row__price">{item.price}</span>
+                </li>
+              ))}
+            </ul>
+            {cat.note && <div class="menu-note-box">{cat.note}</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="bottle" class="section">
+    <div class="container">
+      <WatermarkHeading watermark="Bottle menu" title="ボトル" subtitle="Bottle menu" />
+      <div class="menu-grid">
+        {MENU_DATA.bottle.categories.map((cat) => (
+          <div class="menu-category">
+            <div class="menu-category__head">
+              <span class="menu-category__en">{cat.en}</span>
+              <h3 class="menu-category__title">{cat.title}</h3>
+            </div>
+            <ul class="menu-items">
+              {cat.items.map((item) => (
+                <li class="menu-row">
+                  <span>{item.name}</span>
+                  <span class="menu-row__price">{item.price}</span>
+                </li>
+              ))}
+            </ul>
+            {cat.note && <div class="menu-note-box">{cat.note}</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="food" class="section section--soft">
+    <div class="container">
+      <WatermarkHeading watermark="Food menu" title="フード・デザート" subtitle="Food menu" />
+      <div class="menu-grid">
+        {MENU_DATA.food.categories.map((cat) => (
+          <div class="menu-category">
+            <div class="menu-category__head">
+              <span class="menu-category__en">{cat.en}</span>
+              <h3 class="menu-category__title">{cat.title}</h3>
+            </div>
+            <ul class="menu-items">
+              {cat.items.map((item) => (
+                <li class="menu-row">
+                  <span>{item.name}</span>
+                  <span class="menu-row__price">{item.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <BottomPageLinks currentPath="/menu/" />
+</BaseLayout>

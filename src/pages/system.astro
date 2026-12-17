@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
+import WatermarkHeading from '../components/WatermarkHeading.astro';
+import BottomPageLinks from '../components/BottomPageLinks.astro';
+import { SHOP, SYSTEM_DATA } from '../data/shop.mjs';
+---
+
+<BaseLayout
+  title={`料金システム｜${SHOP.name}`}
+  description="girls bar cherish の明朗でシンプルな料金システムをご案内します。"
+  currentPath="/system/"
+>
+  <SubpageHero title="料金システム" enTitle="system" breadcrumb="料金システム" />
+
+  <section class="section">
+    <div class="container">
+      <div class="system-banner-bar">
+        <div class="system-banner-bar__en">
+          <span>SYSTEM</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C75272" stroke-width="1.8" aria-hidden="true">
+            <path d="M8 21h8M12 15v6M7 4h10l-1 7a4 4 0 0 1-8 0L7 4z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <p class="system-banner-bar__jp">お店の料金システム</p>
+      </div>
+
+      <p class="system-intro">{SYSTEM_DATA.intro}</p>
+
+      {SYSTEM_DATA.mainPlans.map((plan) => (
+        <div class="system-card">
+          <div class="system-card__head">
+            <span>料金システム</span>
+            <span class="system-card__badge">{plan.badge}</span>
+          </div>
+          <div class="system-card__body">
+            <div class="system-card__slot">{plan.slot}</div>
+            <div class="system-card__detail">
+              <div class="system-price-line">
+                <span class="system-price-line__amount">{plan.price}</span>
+                <span class="system-price-line__tax">{plan.taxNote}</span>
+              </div>
+              <div class="system-included-box">
+                {plan.includedTitle}
+              </div>
+              <ul class="system-fee-list">
+                {plan.items.map((row) => (
+                  <li class="system-fee-item">
+                    <span>・{row.label}</span>
+                    <strong>{row.price}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <div class="info-callout-box">
+        <h3 class="info-callout-box__title">お支払い方法</h3>
+        <p class="info-callout-box__text" style="margin-bottom: 0;">
+          {SHOP.payment}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section--soft">
+    <div class="container">
+      <WatermarkHeading
+        watermark="FAQ"
+        title="よくあるご質問"
+        subtitle="Frequently asked questions"
+      />
+      <div class="faq-list">
+        {SYSTEM_DATA.faqs.map((faq) => (
+          <div class="faq-item">
+            <h3 class="faq-item__q">{faq.q}</h3>
+            <p class="faq-item__a">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <BottomPageLinks currentPath="/system/" />
+</BaseLayout>
