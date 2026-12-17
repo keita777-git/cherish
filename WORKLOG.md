@@ -1,11 +1,25 @@
 # WORKLOG - Girls Bar Cherish
 
 ## Next Actions (未完了・次にやること)
-- [ ] Web共有URL（`https://sazgo-133-201-24-160.run.pinggy-free.link/` ※Pinggy 60分間一時URL）またはローカルプレビュー（`http://localhost:4321/`）・LAN URL（`http://192.168.2.37:4321/`）をユーザーが確認し、デザイン・文言の修正フィードバックを受け付ける（固定URLが必要なら GitHub Pages 等へ公開）
+- [ ] GitHub Pages 公開URL（`https://keita777-git.github.io/cherish/`）をユーザーがスマホ・PCで確認し、デザイン・文言の修正フィードバックを受け付ける（`main` へ push すると自動更新）
 - [ ] キャスト情報（源氏名・シフト・プロフィール・実写真）を用意し、`src/data/shop.mjs` を差し替える
-- [ ] 定休日・単品ドリンク/ボトル/フード有無・SNS URL・求人要項・公開用本番ドメインを確定情報へ更新する
+- [ ] 定休日・単品ドリンク/ボトル/フード有無・SNS URL・求人要項を確定情報へ更新し、正式公開時に `noindex, nofollow` とテスト表記を外す
 
 ---
+
+## 2026-12-18 00:49 (JST) / Antigravity
+- **やったこと**:
+  - PC電源オフや時間制限・警告画面なしで24時間Web閲覧できるよう、GitHub Pages（`https://keita777-git.github.io/cherish/`）への恒久デプロイを構築・公開
+  - `.gitignore`、`src/utils/url.mjs`（`withBase` ヘルパー）、`astro.config.mjs`（`SITE_BASE` / `SITE_URL` 対応）、`scripts/verify-site.mjs`（`SITE_BASE` 検証対応）、`.github/workflows/deploy.yml` を整備し、全10ファイル（`BaseLayout`, `Header`, `Footer`, `SubpageHero`, `BottomPageLinks`, `CastCard`, `index`, `cast`, `mood`, `shop`）の内部リンク・画像パスを `withBase()` 化
+  - ローカルで `SITE_BASE=/cherish/` とデフォルト `/` の両パターンで `npm.cmd run build`・`npm.cmd run verify` を通過後、`git init -b main`・コミット（`1c25840`）・`gh repo create keita777-git/cherish --public --source=. --remote=origin --push`・GitHub Pages（`build_type=workflow`）有効化・Actions デプロイ（Run `50092817225`）完了を確認
+  - 公開URL（`https://keita777-git.github.io/cherish/`）にて `/`・`/menu/`・`/system/`・`/shop/`・`/images/interior-counter.jpg`・`/cherish/_astro/*.css` の HTTP 200 と `noindex, nofollow` 維持を確認後、一時的な Pinggy トンネルを停止
+- **変更したファイル**:
+  - `.gitignore`, `.github/workflows/deploy.yml`, `src/utils/url.mjs`, `astro.config.mjs`, `scripts/verify-site.mjs`
+  - `src/layouts/BaseLayout.astro`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/SubpageHero.astro`, `src/components/BottomPageLinks.astro`, `src/components/CastCard.astro`
+  - `src/pages/index.astro`, `src/pages/cast.astro`, `src/pages/mood.astro`, `src/pages/shop.astro`, `AGENTS.md`, `WORKLOG.md`
+- **本番反映の状況**: GitHub Pages 公開稼働中（`https://keita777-git.github.io/cherish/` / `noindex, nofollow` 付きテスト公開）
+- **確認したこと**: `SITE_BASE=/cherish/` および `/` の両ビルド・`verify-site.mjs` 通過、GitHub Actions ビルド＆デプロイ成功、公開URLの4ページ・CSS・実写画像の HTTP 200 配信を確認
+- **未完了・次にやること**: 公開URLでのユーザー確認、残りの確定情報（単品メニュー・定休日・キャスト・SNS・求人）反映、正式公開時の `noindex`・テスト表記削除
 
 ## 2026-12-18 00:43 (JST) / Antigravity
 - **やったこと**:
