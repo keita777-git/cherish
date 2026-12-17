@@ -3,9 +3,20 @@
 ## Next Actions (未完了・次にやること)
 - [ ] GitHub Pages 公開URL（`https://keita777-git.github.io/cherish/`）をユーザーがスマホ・PCで確認し、デザイン・文言の修正フィードバックを受け付ける（`main` へ push すると自動更新）
 - [ ] キャスト情報（源氏名・シフト・プロフィール・実写真）を用意し、`src/data/shop.mjs` を差し替える
-- [ ] 定休日・単品ドリンク/ボトル/フード有無・SNS URL・求人要項を確定情報へ更新し、正式公開時に `noindex, nofollow` とテスト表記を外す
+- [ ] 定休日・単品ドリンク/ボトル/フード有無・SNS URL・応募フォーム実送信方式（LINE/メール等）を確定情報へ更新し、正式公開時に `noindex, nofollow` とテスト表記を外す
 
 ---
+
+## 2026-12-18 00:56 (JST) / Antigravity
+- **やったこと**:
+  - ユーザー提供の求人条件を反映：完全日払い・雑費などなし、シフト各週提出（自分のタイミングで働きやすい）、フリーター・学生優先採用（副業の子も歓迎）、服装自由・ピアスOK・タトゥーOK、日給2万円〜・時給3,000円〜（女の子が稼ぎやすい給料システム）、応募資格18歳以上・お酒飲めない子も大丈夫
+  - `src/data/shop.mjs` の `RECRUIT_DATA`（3ポイント＆募集要項テーブル）と `NEWS_LIST[2]`（求人お知らせ）から未指定の仮条件（時給2,200円・貸し出し衣装・交通費・送り等）を除去して確定条件へ統一し、`src/pages/recruit.astro` のメタ説明文更新と電話応募ボタン（`tel:045-334-7067`）を追加
+  - `SITE_BASE=/cherish/` とデフォルト `/` の両パターンで `npm.cmd run build`・`npm.cmd run verify` を実行・通過確認
+- **変更したファイル**:
+  - `src/data/shop.mjs`, `src/pages/recruit.astro`, `WORKLOG.md`
+- **本番反映の状況**: GitHub Pages（`https://keita777-git.github.io/cherish/recruit/`）へ反映中
+- **確認したこと**: `/cherish/` と `/` の両ビルド＆`verify-site.mjs` 通過
+- **未完了・次にやること**: デプロイ完了および `/recruit/` 実配信確認、応募フォーム実受付方式（LINE/メール等）の確定
 
 ## 2026-12-18 00:49 (JST) / Antigravity
 - **やったこと**:

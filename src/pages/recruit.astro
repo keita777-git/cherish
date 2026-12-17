@@ -8,7 +8,7 @@ import { RECRUIT_DATA, SHOP } from '../data/shop.mjs';
 
 <BaseLayout
   title={`キャスト求人情報｜${SHOP.name}`}
-  description="girls bar cherish のキャスト募集要項です。未経験歓迎・全額日払い・自由シフト制。"
+  description="girls bar cherish のキャスト募集要項です。日給2万円〜・時給3,000円〜、完全日払い・雑費なし、シフト各週提出、服装自由・ピアス・タトゥーOK、18歳以上・お酒が飲めない子も歓迎。"
   currentPath="/recruit/"
 >
   <SubpageHero title="求人情報" enTitle="recruit" breadcrumb="求人情報" />
@@ -93,8 +93,9 @@ import { RECRUIT_DATA, SHOP } from '../data/shop.mjs';
             <textarea id="entry-note" name="note" rows="4" placeholder="週2日希望、終電上がり希望などお気軽にご記入ください。"></textarea>
           </div>
 
-          <div style="text-align: center; margin-top: 6px;">
+          <div style="text-align: center; margin-top: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
             <button type="submit" class="btn btn--primary">応募内容を確認・送信する（デモ）</button>
+            <a href={`tel:${SHOP.tel}`} class="btn btn--outline">お電話でのご応募・お問い合わせ（{SHOP.tel}）</a>
           </div>
         </form>
 
